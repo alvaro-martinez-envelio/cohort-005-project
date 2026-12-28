@@ -1,6 +1,6 @@
 # Keep Progress after a Refund
 
-When a Refund Request is approved, the learner loses access to the course, unless another purchase or team seat still entitles them to it. We keep their Progress indefinitely. The limit on how much a learner can watch before asking for a Refund is measured from Progress, so deleting it would let someone watch up to the limit, get a Refund, buy again and repeat until they had seen the whole course for free.
+When a Refund Request is approved, the learner loses access to the course, unless their own purchase or a team seat they claimed still entitles them to it. We keep their Progress indefinitely, along with their ratings and comments. The limit on how much a learner can watch before asking for a Refund is measured from Progress, so deleting it would let someone watch up to the limit, get a Refund, buy again and repeat until they had seen the whole course for free.
 
 ## Considered Options
 
