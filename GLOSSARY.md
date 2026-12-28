@@ -22,6 +22,20 @@ _Avoid_: Admin (on its own), the team, Staff
 Someone who buys and manages a **Team Licence**. They have no say over **Refund Requests**.
 _Avoid_: Admin (on its own)
 
+### Enrollment
+
+**Enrollment**:
+A **Student**'s right to take one course, from an **Individual Purchase** or a Claimed **Seat**. A **Student** has at most one per course.
+_Avoid_: Place on a course
+
+**Lapsed**:
+Describes a **Student** who has lost their **Enrollment** in a course but still has progress in it.
+_Avoid_: Inactive, Expired
+
+**Watched**:
+How much video a **Student** has got through in a course: the furthest point reached in each lesson, added up. Skipping ahead counts, and rewatching doesn't.
+_Avoid_: Viewed, Progress
+
 ### Purchases
 
 **Purchase**:
@@ -39,14 +53,6 @@ _Avoid_: Team purchase, Bulk purchase
 One **Enrollment** on offer through a **Team Licence**. It is Unclaimed until a **Student** takes it, and Claimed from then on.
 _Avoid_: Coupon, Code, Voucher
 
-**Enrollment**:
-A **Student**'s right to take one course, from an **Individual Purchase** or a Claimed **Seat**. A **Student** has at most one per course.
-_Avoid_: Place on a course
-
-**Lapsed**:
-Describes a **Student** who has lost their **Enrollment** in a course but still has progress in it.
-_Avoid_: Inactive, Expired
-
 ### Refunds
 
 **Refund Request**:
@@ -57,6 +63,6 @@ _Avoid_: Refund (for the ask itself), Cancellation, Reversal, Chargeback, Pendin
 The money returned to the buyer because their **Refund Request** was Approved. It is always the full amount they paid, and exists from approval, even before the money is sent.
 _Avoid_: Cancellation, Reversal, Chargeback
 
-**Watched**:
-How much video a **Student** has got through in a course: the furthest point reached in each lesson, added up. Skipping ahead counts, and rewatching doesn't.
-_Avoid_: Viewed, Progress
+**Watch Limit**:
+How much a **Student** can have **Watched** in a course before a **Refund Request** is no longer accepted.
+_Avoid_: Watch cap, Viewing threshold

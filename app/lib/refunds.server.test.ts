@@ -299,7 +299,7 @@ describe("approving a Refund Request", () => {
     });
   });
 
-  it("keeps the buyer's place if they also hold a Claimed Seat for the course", () => {
+  it("keeps the buyer's Enrollment if they also hold a Claimed Seat for the course", () => {
     const priya = addStudent("Priya");
     const { seats } = buySeats(priya.id, 2);
     // Liam claims a Seat first, so his Enrollment came from it.
@@ -386,7 +386,7 @@ describe("declining a Refund Request", () => {
     });
   });
 
-  it("keeps the buyer's place and lets them raise a new Refund Request", () => {
+  it("keeps the buyer's Enrollment and lets them raise a new Refund Request", () => {
     const purchase = buyForSelf(base.user.id);
     const id = raise(purchase.id, base.user.id);
 
