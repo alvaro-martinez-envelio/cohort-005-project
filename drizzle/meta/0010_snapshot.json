@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "bbe49cdc-023b-49e7-bf7d-6cd92deac1b7",
+  "id": "78e9f5a1-af6a-4c6b-9ba4-f9d52dbdf6a1",
   "prevId": "c9d21c71-b440-49a7-997b-a837eac0accd",
   "tables": {
     "categories": {
@@ -1238,8 +1238,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "refunds": {
-      "name": "refunds",
+    "refund_requests": {
+      "name": "refund_requests",
       "columns": {
         "id": {
           "name": "id",
@@ -1300,8 +1300,8 @@
         }
       },
       "indexes": {
-        "refunds_purchase_idx": {
-          "name": "refunds_purchase_idx",
+        "refund_requests_purchase_idx": {
+          "name": "refund_requests_purchase_idx",
           "columns": [
             "purchase_id"
           ],
@@ -1309,9 +1309,9 @@
         }
       },
       "foreignKeys": {
-        "refunds_purchase_id_purchases_id_fk": {
-          "name": "refunds_purchase_id_purchases_id_fk",
-          "tableFrom": "refunds",
+        "refund_requests_purchase_id_purchases_id_fk": {
+          "name": "refund_requests_purchase_id_purchases_id_fk",
+          "tableFrom": "refund_requests",
           "tableTo": "purchases",
           "columnsFrom": [
             "purchase_id"
@@ -1322,9 +1322,9 @@
           "onDelete": "no action",
           "onUpdate": "no action"
         },
-        "refunds_resolved_by_user_id_users_id_fk": {
-          "name": "refunds_resolved_by_user_id_users_id_fk",
-          "tableFrom": "refunds",
+        "refund_requests_resolved_by_user_id_users_id_fk": {
+          "name": "refund_requests_resolved_by_user_id_users_id_fk",
+          "tableFrom": "refund_requests",
           "tableTo": "users",
           "columnsFrom": [
             "resolved_by_user_id"
@@ -1587,7 +1587,9 @@
   "enums": {},
   "_meta": {
     "schemas": {},
-    "tables": {},
+    "tables": {
+      "\"refunds\"": "\"refund_requests\""
+    },
     "columns": {}
   },
   "internal": {

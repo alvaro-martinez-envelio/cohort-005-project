@@ -1,6 +1,6 @@
 import { data, redirect } from "react-router";
 import { z } from "zod";
-import type { Route } from "./+types/courses.$slug.refund";
+import type { Route } from "./+types/courses.$slug.refund-request";
 import { getCurrentUserId } from "~/lib/session";
 import { db } from "~/db";
 import {
@@ -9,10 +9,10 @@ import {
   lessons,
   modules,
   purchases,
-  refunds,
+  refundRequests,
   users,
   videoWatchEvents,
-  RefundStatus,
+  RefundRequestStatus,
 } from "~/db/schema";
 import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { parseFormData, parseParams } from "~/lib/validation";
@@ -21,11 +21,11 @@ import { formatPrice } from "~/lib/utils";
 const REFUND_WINDOW_DAYS = 14;
 const MAX_WATCHED_HOURS = 2;
 
-const refundParamsSchema = z.object({
+const refundRequestParamsSchema = z.object({
   slug: z.string().min(1),
 });
 
-const refundActionSchema = z.object({
+const refundRequestActionSchema = z.object({
   reason: z
     .string()
     .trim()
@@ -60,11 +60,11 @@ function getLessonIdsForCourse(courseId: number): number[] {
 function getOpenRefundRequest(purchaseId: number) {
   return db
     .select()
-    .from(refunds)
+    .from(refundRequests)
     .where(
       and(
-        eq(refunds.purchaseId, purchaseId),
-        eq(refunds.status, RefundStatus.Open)
+        eq(refundRequests.purchaseId, purchaseId),
+        eq(refundRequests.status, RefundRequestStatus.Open)
       )
     )
     .get();
@@ -96,14 +96,14 @@ function buildRefundRequestEmail(input: {
 }) {
   return {
     to: input.learnerEmail,
-    subject: `Refund requested — ${input.courseTitle}`,
+    subject: `We have your Refund Request — ${input.courseTitle}`,
     body: [
       `Hi ${input.learnerName},`,
       "",
-      `We have your refund request for "${input.courseTitle}".`,
-      `The refund is for ${formatPrice(input.amount)}, the amount you paid.`,
+      `We have your Refund Request for "${input.courseTitle}".`,
+      `If we approve it, we will refund the ${formatPrice(input.amount)} you paid.`,
       "",
-      "Our team reviews every refund request by hand. You do not need to do anything else — we will email you again when it is done.",
+      "We review every Refund Request by hand. You do not need to do anything else — we will email you again when we have decided.",
       "",
       "— The Cadence team",
     ].join("\n"),
@@ -117,7 +117,7 @@ export async function action({ params, request }: Route.ActionArgs) {
     throw data("You must be logged in to request a refund.", { status: 401 });
   }
 
-  const { slug } = parseParams(params, refundParamsSchema);
+  const { slug } = parseParams(params, refundRequestParamsSchema);
   const course = getCourseBySlug(slug);
 
   if (!course) {
@@ -141,7 +141,7 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 
   if (getOpenRefundRequest(purchase.id)) {
-    throw data("You already have an open refund request on this purchase.", {
+    throw data("You already have an open Refund Request for this purchase.", {
       status: 409,
     });
   }
@@ -200,17 +200,17 @@ export async function action({ params, request }: Route.ActionArgs) {
   }
 
   const formData = await request.formData();
-  const parsed = parseFormData(formData, refundActionSchema);
+  const parsed = parseFormData(formData, refundRequestActionSchema);
 
   if (!parsed.success) {
     return data({ errors: parsed.errors }, { status: 400 });
   }
 
   db
-    .insert(refunds)
+    .insert(refundRequests)
     .values({
       purchaseId: purchase.id,
-      status: RefundStatus.Open,
+      status: RefundRequestStatus.Open,
       reason: parsed.data.reason,
     })
     .returning()
