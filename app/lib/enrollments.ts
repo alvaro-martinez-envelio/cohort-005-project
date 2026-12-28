@@ -1,4 +1,4 @@
-/** A learner on the roster who no longer has a place on the course. */
+/** A student on the roster who has lost their Enrollment but still has progress. */
 export function isLapsed(student: { enrollmentId: number | null }): boolean {
   return student.enrollmentId === null;
 }
