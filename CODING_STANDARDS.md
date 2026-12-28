@@ -23,3 +23,11 @@ is a lie the type checker believes.
 Both switch the type checker off at the exact point you are least sure. If a
 value can be missing, narrow it with a check. If you cannot name the type,
 the shape is wrong — fix the shape.
+
+## Store money as whole cents
+
+Every amount is an integer number of cents, in the database and in code. Work
+out discounts in cents and round once, with `Math.round`, at the point of
+sale. Show an amount with `formatPrice`, or `formatMoney` in analytics. Do not
+write your own `cents / 100` for display: dollars held as decimals drift when
+you add them up.
