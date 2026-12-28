@@ -23,3 +23,7 @@ _Avoid_: Rejected, Cancelled
 **Refund**:
 The money returned to a learner because their **Refund Request** was approved. It is always the full amount they paid, and it exists from the moment of approval, even while the money is on its way.
 _Avoid_: Cancellation, Reversal, Chargeback
+
+**Progress**:
+A learner's record of what they have done in a course: lessons completed, quizzes attempted and video watched. Ratings and comments are not Progress.
+_Avoid_: History, Activity
