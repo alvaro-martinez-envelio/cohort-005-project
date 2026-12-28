@@ -211,19 +211,25 @@ describe("raising a Refund Request", () => {
     );
   });
 
-  it("refuses a buyer who has watched two hours", () => {
-    const purchase = buyForSelf(base.user.id);
-    db.insert(schema.videoWatchEvents)
-      .values([
-        { userId: base.user.id, lessonId: lessonIds[0], eventType: "progress", positionSeconds: 3600 },
-        { userId: base.user.id, lessonId: lessonIds[1], eventType: "progress", positionSeconds: 3600 },
-      ])
-      .run();
+  it.each([
+    { watched: "just under one hour", secondsInSecondLesson: 1799, ok: true },
+    { watched: "exactly one hour", secondsInSecondLesson: 1800, ok: false },
+  ])(
+    "returns ok: $ok for a buyer who has watched $watched",
+    ({ secondsInSecondLesson, ok }) => {
+      const purchase = buyForSelf(base.user.id);
+      db.insert(schema.videoWatchEvents)
+        .values([
+          { userId: base.user.id, lessonId: lessonIds[0], eventType: "progress", positionSeconds: 1800 },
+          { userId: base.user.id, lessonId: lessonIds[1], eventType: "progress", positionSeconds: secondsInSecondLesson },
+        ])
+        .run();
 
-    expect(checkRefundRequest(db, purchase.id, base.user.id, NOW)).toMatchObject(
-      { ok: false, status: 403 }
-    );
-  });
+      expect(
+        checkRefundRequest(db, purchase.id, base.user.id, NOW)
+      ).toMatchObject(ok ? { ok } : { ok, status: 403 });
+    }
+  );
 
   it("refuses a Team Licence with a Claimed Seat", () => {
     const teamAdmin = addStudent("Priya");

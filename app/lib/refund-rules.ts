@@ -12,10 +12,12 @@ export type RuleBreak =
   | "completed_too_much"
   | "seat_claimed";
 
+const watchLimitHours = REFUND_WATCH_LIMIT_SECONDS / 3600;
+
 /** What a Platform Admin sees next to a Refund Request that breaks a rule. */
 export const RULE_BREAK_LABELS: Record<RuleBreak, string> = {
   window_closed: `Raised outside the ${REFUND_WINDOW_DAYS}-day window`,
-  watched_too_much: `Watched ${REFUND_WATCH_LIMIT_SECONDS / 3600} hours or more`,
+  watched_too_much: `Watched ${watchLimitHours} ${watchLimitHours === 1 ? "hour" : "hours"} or more`,
   completed_too_much: `Completed ${REFUND_COMPLETION_LIMIT * 100}% of lessons or more`,
   seat_claimed: "A Seat has been claimed",
 };
